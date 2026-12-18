@@ -196,12 +196,12 @@ describe('apiClient', () => {
     it('returns a Blob on success', async () => {
       server.use(
         http.get(API_ENDPOINTS.REPORTS_EXPORT_EXCEL, () =>
-          new HttpResponse(new Blob(['file-bytes']), { status: 200 }),
+          new HttpResponse('file-bytes', { status: 200 }),
         ),
       )
 
       const blob = await apiDownload(API_ENDPOINTS.REPORTS_EXPORT_EXCEL)
-      expect(blob).toBeInstanceOf(Blob)
+      expect(blob.size).toBe('file-bytes'.length)
     })
 
     it('throws a generic ApiError on a non-401 error response', async () => {
@@ -238,7 +238,7 @@ describe('apiClient', () => {
             return new HttpResponse(null, { status: 401 })
           }
           expect(auth).toBe('Bearer fresh-token')
-          return new HttpResponse(new Blob(['file-bytes']), { status: 200 })
+          return new HttpResponse('file-bytes', { status: 200 })
         }),
         http.post(API_ENDPOINTS.AUTH_REFRESH, () =>
           HttpResponse.json({ access_token: 'fresh-token', refresh_token: 'new-refresh-token' }),
@@ -246,7 +246,7 @@ describe('apiClient', () => {
       )
 
       const blob = await apiDownload(API_ENDPOINTS.REPORTS_EXPORT_EXCEL)
-      expect(blob).toBeInstanceOf(Blob)
+      expect(blob.size).toBe('file-bytes'.length)
     })
 
     it('queues a second concurrent download behind one in-flight refresh', async () => {
@@ -258,12 +258,12 @@ describe('apiClient', () => {
         http.get(API_ENDPOINTS.REPORTS_EXPORT_EXCEL, ({ request }) => {
           const auth = request.headers.get('Authorization')
           if (auth === 'Bearer stale-token') return new HttpResponse(null, { status: 401 })
-          return new HttpResponse(new Blob(['excel-bytes']), { status: 200 })
+          return new HttpResponse('excel-bytes', { status: 200 })
         }),
         http.get(API_ENDPOINTS.REPORTS_EXPORT_PDF, ({ request }) => {
           const auth = request.headers.get('Authorization')
           if (auth === 'Bearer stale-token') return new HttpResponse(null, { status: 401 })
-          return new HttpResponse(new Blob(['pdf-bytes']), { status: 200 })
+          return new HttpResponse('pdf-bytes', { status: 200 })
         }),
         http.post(API_ENDPOINTS.AUTH_REFRESH, async () => {
           refreshCalls += 1
@@ -278,8 +278,8 @@ describe('apiClient', () => {
       ])
 
       expect(refreshCalls).toBe(1)
-      expect(a).toBeInstanceOf(Blob)
-      expect(b).toBeInstanceOf(Blob)
+      expect(a.size).toBe('excel-bytes'.length)
+      expect(b.size).toBe('pdf-bytes'.length)
     })
   })
 

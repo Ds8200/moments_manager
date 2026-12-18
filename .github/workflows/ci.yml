@@ -78,8 +78,8 @@ jobs:
       - run: pip install uv
       - run: cd backend && uv sync
       - name: Create test DB
-        run: |
-          PGPASSWORD=${{ secrets.CI_DB_PASSWORD }} psql -h localhost -U appuser -d appdb \
-            -c "SELECT 'CREATE DATABASE appdb_test' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'appdb_test')\gexec"
+        run: createdb -h localhost -U appuser appdb_test
+        env:
+          PGPASSWORD: ${{ secrets.CI_DB_PASSWORD }}
       - run: cd backend && uv run alembic upgrade head
       - run: cd backend && uv run pytest --cov=src --cov-fail-under=80 --cov-report=term-missing -x --tb=short -q
