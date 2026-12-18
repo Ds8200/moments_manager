@@ -7,9 +7,7 @@ import { ORDERS_LABELS } from '../../constants/ordersLabels'
 export const OrderFiltersBar = (): ReactElement => {
   const {
     filters,
-    statusSelect,
-    paymentSelect,
-    sortSelect,
+    visibleSelects,
     onSearchChange,
     onDateFromChange,
     onDateToChange,
@@ -20,7 +18,7 @@ export const OrderFiltersBar = (): ReactElement => {
       searchValue={filters.search}
       searchPlaceholder={ORDERS_LABELS.SEARCH_PLACEHOLDER}
       onSearchChange={onSearchChange}
-      selects={[statusSelect, paymentSelect, sortSelect]}
+      selects={visibleSelects}
       dateFrom={filters.date_from}
       dateTo={filters.date_to}
       dateFromLabel={ORDERS_LABELS.DATE_FROM}

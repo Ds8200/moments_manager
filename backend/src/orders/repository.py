@@ -25,7 +25,11 @@ def _build_order_clause(sort_by: str) -> list:
             (Order.urgency == UrgencyLevel.normal.value, 3),
             else_=4,
         )
-        return [urgency_rank.asc()]
+        return [
+            urgency_rank.asc(),
+            Order.due_datetime.asc().nullslast(),
+            Order.created_at.desc(),
+        ]
     return [Order.created_at.desc()]
 
 

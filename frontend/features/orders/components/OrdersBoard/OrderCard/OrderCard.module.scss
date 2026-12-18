@@ -1,0 +1,139 @@
+@use '@/shared/styles/variables' as v;
+@use '@/shared/styles/mixins' as m;
+
+.card {
+  @include m.card;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-2;
+  padding: v.$space-3;
+  cursor: pointer;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    box-shadow: v.$shadow-elevated;
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+.normal {
+  border-color: v.$border-color;
+}
+
+.urgent {
+  border: 2px solid v.$accent-gold;
+}
+
+.very_urgent {
+  border: 2px solid v.$danger;
+}
+
+.dragging {
+  opacity: 0.4;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: v.$space-1;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.customer {
+  font-weight: v.$font-weight-semibold;
+}
+
+.number {
+  color: v.$gray-700;
+  font-size: v.$font-size-sm;
+}
+
+.actions {
+  flex-shrink: 0;
+  min-width: 32px;
+  min-height: 32px;
+  border: none;
+  border-radius: v.$border-radius-sm;
+  background: none;
+  color: v.$gray-700;
+  font-size: v.$font-size-xl;
+  line-height: 1;
+
+  &:hover {
+    background: v.$gray-100;
+  }
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 0 v.$space-2;
+  border-radius: v.$border-radius;
+  background: v.$gray-100;
+  color: v.$warning-dark;
+  font-size: v.$font-size-xs;
+  font-weight: v.$font-weight-semibold;
+}
+
+.very_urgent .badge {
+  color: v.$danger-dark;
+}
+
+.products {
+  list-style: none;
+  color: v.$gray-700;
+  font-size: v.$font-size-sm;
+}
+
+.due {
+  color: v.$gray-700;
+  font-size: v.$font-size-sm;
+}
+
+.overdue {
+  @extend .due;
+  color: v.$danger-dark;
+  font-weight: v.$font-weight-bold;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: v.$space-1;
+}
+
+.amount {
+  font-size: v.$font-size-md;
+  font-weight: v.$font-weight-bold;
+}
+
+.paid {
+  padding: 0 v.$space-2;
+  border-radius: v.$border-radius;
+  background: v.$gray-100;
+  color: v.$gray-800;
+  font-size: v.$font-size-xs;
+}
+
+.unpaid {
+  @extend .paid;
+  color: v.$danger-dark;
+}
+
+.note {
+  color: v.$gray-700;
+  font-size: v.$font-size-xs;
+}
