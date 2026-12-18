@@ -198,6 +198,28 @@ async def test_list_orders_sort_by_urgency_most_urgent_first(client: AsyncClient
     assert very_idx < urgent_idx < normal_idx
 
 
+async def test_list_orders_sort_by_urgency_then_earliest_due_date(client: AsyncClient) -> None:
+    customer = await client.post("/api/v1/customers", json={"name": "Due Customer"})
+    ids = {}
+    for name, due in [("none", None), ("late", "2030-02-01T10:00:00"),
+                      ("soon", "2030-01-01T10:00:00")]:
+        order = await client.post(
+            "/api/v1/orders",
+            json={
+                "customer_id": customer.json()["id"],
+                "date": str(date.today()),
+                "due_datetime": due,
+                "items": [],
+            },
+        )
+        ids[name] = order.json()["id"]
+
+    response = await client.get("/api/v1/orders?sort_by=urgency")
+
+    listed = [item["id"] for item in response.json()["items"]]
+    assert listed.index(ids["soon"]) < listed.index(ids["late"]) < listed.index(ids["none"])
+
+
 async def test_list_orders_invalid_sort_by_returns_422(client: AsyncClient) -> None:
     response = await client.get("/api/v1/orders?sort_by=invalid_field")
     assert response.status_code == 422

@@ -1,0 +1,32 @@
+@use '@/shared/styles/variables' as v;
+@use '@/shared/styles/mixins' as m;
+
+.group {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: v.$gray-200;
+  border-radius: v.$border-radius;
+}
+
+.option {
+  min-height: 32px;
+  padding: v.$space-1 v.$space-4;
+  border: none;
+  border-radius: v.$border-radius-sm;
+  background: none;
+  color: v.$gray-700;
+  font-size: v.$font-size-sm;
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+.active {
+  @extend .option;
+  background: v.$bg-card;
+  color: v.$primary-dark;
+  font-weight: v.$font-weight-semibold;
+  box-shadow: v.$shadow-sm;
+}

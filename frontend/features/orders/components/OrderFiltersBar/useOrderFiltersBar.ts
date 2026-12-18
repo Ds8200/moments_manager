@@ -1,7 +1,8 @@
 'use client'
-import { useAtom } from 'jotai'
+import { useAtom, useAtomValue } from 'jotai'
 import { useCallback } from 'react'
-import { orderFiltersAtom } from '../../store/ordersAtoms'
+import { orderFiltersAtom, ordersViewAtom } from '../../store/ordersAtoms'
+import { ORDERS_VIEW } from '../../enums/ordersView'
 import { STATUS_ORDER, STATUS_LABELS, PAYMENT_STATE_ORDER, PAYMENT_STATE_LABELS } from '@/shared/enums/statusEnums'
 import type { OrderStatus, PaymentState } from '@/shared/enums/statusEnums'
 import { ORDERS_LABELS } from '../../constants/ordersLabels'
@@ -13,6 +14,7 @@ export interface UseOrderFiltersBarReturn {
   statusSelect: FiltersBarSelectConfig
   paymentSelect: FiltersBarSelectConfig
   sortSelect: FiltersBarSelectConfig
+  visibleSelects: FiltersBarSelectConfig[]
   onSearchChange: (value: string) => void
   onDateFromChange: (value: string) => void
   onDateToChange: (value: string) => void
@@ -20,6 +22,8 @@ export interface UseOrderFiltersBarReturn {
 
 export const useOrderFiltersBar = (): UseOrderFiltersBarReturn => {
   const [filters, setFilters] = useAtom(orderFiltersAtom)
+
+  const view = useAtomValue(ordersViewAtom)
 
   const patch = useCallback(
     (p: Partial<OrderFilters>) => setFilters((prev) => ({ ...prev, ...p, page: 1 })),
@@ -62,6 +66,10 @@ export const useOrderFiltersBar = (): UseOrderFiltersBarReturn => {
     statusSelect,
     paymentSelect,
     sortSelect,
+    // the board's columns are the statuses and its order is fixed, so only payment applies
+    visibleSelects: view === ORDERS_VIEW.BOARD
+      ? [paymentSelect]
+      : [statusSelect, paymentSelect, sortSelect],
     onSearchChange:   (v) => patch({ search: v }),
     onDateFromChange: (v) => patch({ date_from: v }),
     onDateToChange:   (v) => patch({ date_to: v }),

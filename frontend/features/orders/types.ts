@@ -65,6 +65,7 @@ export interface OrderSummary {
   payment_method: PaymentMethod | null
   total_amount: string
   total_profit: string
+  notes: string | null
   created_at: string
   items: OrderItemSummary[]
 }

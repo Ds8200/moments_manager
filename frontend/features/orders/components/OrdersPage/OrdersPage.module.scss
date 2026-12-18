@@ -11,3 +11,16 @@
   border: 1px solid v.$border-color;
   overflow: hidden;
 }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: v.$space-3;
+}
+
+.toolbarFilters {
+  flex: 1 1 320px;
+  min-width: 0;
+}
